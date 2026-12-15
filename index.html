@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <title>存档工坊 · 空洞骑士与丝之歌</title>
+    <link rel="icon" href="assets/icons/tools/deep-pearl.webp">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/inventory.css">
+</head>
+<body>
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <symbol id="folder" viewBox="0 0 24 24"><path d="M3 19V5a1 1 0 0 1 1-1h6l3 3h7a1 1 0 0 1 1 1v2M3 19l3-8h16l-3 9H4Z"/></symbol>
+        <symbol id="open" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6"/></symbol>
+        <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+        <symbol id="refresh" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0 0 5m0-11v6h-6"/></symbol>
+        <symbol id="undo" viewBox="0 0 24 24"><path d="m9 5-6 6 6 6m-6-6h11q7 0 7 8"/></symbol>
+        <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+        <symbol id="progress" viewBox="0 0 24 24"><path d="M10 3a9 9 0 1 0 11 11H10zM14 3v7h7a9 9 0 0 0-7-7Z"/></symbol>
+        <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></symbol>
+        <symbol id="rescue" viewBox="0 0 24 24"><path d="M12 21 3.5 12C-1 5 7 1 12 6c5-5 13-1 8.5 6Z"/></symbol>
+        <symbol id="locket" viewBox="0 0 24 24"><path d="M12 2 3 8v9l9 5 9-5V8ZM3 8l9 6 9-6M12 14v8"/></symbol>
+        <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+        <symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 9 4v5q-1 8-9 11-8-3-9-11V6Zm-4 9 3 3 5-5"/></symbol>
+        <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+        <symbol id="brand" viewBox="0 0 48 48"><path d="M24 3C22 15 13 25 4 24c12 3 17 9 20 21 3-12 8-18 20-21-9 1-18-9-20-21ZM7 8q10 23 17 29Q31 31 41 8M6 33q18-12 36 0M24 16l-4 8 4 6 4-6Z"/><circle cx="24" cy="24" r="19" stroke-dasharray="22 8"/></symbol>
+    </svg>
+    <input type="file" id="fileInput" accept=".dat" hidden>
+    <input type="file" id="folderInput" webkitdirectory multiple hidden>
+    <header class="masthead">
+        <div class="wrap mast-inner">
+            <div class="brand"><svg><use href="#brand"/></svg><div><h1>存档工坊</h1><span>SAVE WORKSHOP</span></div></div>
+            <span class="mode" id="readMode">本地离线版</span>
+            <button data-open="folder"><svg><use href="#folder"/></svg>选择目录</button>
+            <button data-open="file"><svg><use href="#open"/></svg>打开存档</button>
+        </div>
+    </header>
+    <main class="wrap layout">
+        <aside>
+            <div class="aside-top"><h2>存档列表</h2><button id="refreshBtn" class="icon" title="重新查找存档" aria-label="重新查找存档"><svg><use href="#refresh"/></svg></button></div>
+            <div id="slotList"></div>
+            <p id="scanStatus" role="status">可选择 Team Cherry 目录或直接拖入存档。</p>
+            <details class="path-help">
+                <summary>存档在哪？</summary>
+                <p>复制到 Windows 资源管理器地址栏，打开游戏目录或数字子目录。</p>
+                <code id="savePathDisplay">%USERPROFILE%\AppData\LocalLow\Team Cherry</code>
+                <button id="copyPathBtn">复制路径</button>
+            </details>
+            <div class="side-note">
+                <strong><svg><use href="#shield"/></svg>存档保护</strong>
+                <p id="saveHint">使用启动工坊自动查找到的存档，可以保存到原目录。手动打开的文件只提供下载副本。</p>
+                <label><input type="checkbox" id="wikiIcons"> 允许加载补充网络图标</label>
+            </div>
+        </aside>
+        <section id="welcome">
+            <div class="welcome-art"><svg><use href="#brand"/></svg></div>
+            <span class="eyebrow">HOLLOW KNIGHT　/　SILKSONG</span>
+            <h2>选择你的冒险存档</h2>
+            <p>将 <b>user1.dat</b> 至 <b>user4.dat</b> 拖到这里，或选择存档目录。<br>自动识别游戏、槽位和版本，支持《丝之歌：悲恸之海》。</p>
+            <div class="welcome-actions">
+                <button class="primary" data-open="folder"><svg><use href="#folder"/></svg>查找目录中的存档</button>
+                <button data-open="file"><svg><use href="#open"/></svg>打开 .dat 文件</button>
+            </div>
+            <p class="welcome-help">想让工坊自动查找？双击项目中的「启动存档工坊.cmd」。</p>
+        </section>
+        <section id="workspace" hidden>
+            <div class="banner">
+                <div class="save-label">
+                    <span class="eyebrow" id="saveSlot"></span>
+                    <h2 id="saveInfo"></h2>
+                    <p id="saveMeta"></p>
+                </div>
+                <div class="progress-box">
+                    <div><span>游戏完成度</span><span><strong id="completionValue"></strong> / <span id="completionMax"></span></span></div>
+                    <progress id="completionBar" aria-label="游戏完成度"></progress>
+                    <button id="missingLink" class="plain"></button>
+                </div>
+            </div>
+            <div class="action-bar">
+                <span id="editSummary"></span>
+                <button class="plain" id="undoBtn"><svg><use href="#undo"/></svg>撤销</button>
+                <button class="plain" id="revertBtn">还原全部</button>
+                <button id="exportBtn" class="primary"><svg><use href="#download"/></svg>下载副本</button>
+                <button id="saveBtn" class="primary" hidden><svg><use href="#folder"/></svg><span id="saveBtnLabel">保存到原目录</span></button>
+            </div>
+            <nav id="tabs" aria-label="存档功能">
+                <button id="completionBtn" data-panel="progressPanel"><svg><use href="#progress"/></svg>完成度</button>
+                <button id="inventoryBtn" data-panel="modifierUI"><svg><use href="#grid"/></svg>道具库</button>
+                <button id="fishingBtn" data-panel="fishingPanel" hidden><img src="assets/icons/tools/linecaster.webp" alt="">钓鱼</button>
+                <button id="journalBtn" data-panel="journalPanel"><svg><use href="#book"/></svg>猎人日志</button>
+                <button id="rescueBtn" data-panel="rescuePanel"><svg><use href="#rescue"/></svg><span></span></button>
+                <button id="memoryLocketBtn" data-panel="memoryLocketPanel"><svg><use href="#locket"/></svg>忆境纪念盒</button>
+            </nav>
+            <section id="modifierUI" class="panel">
+                <div id="inventoryFamilies" class="filter-buttons" role="group" aria-label="道具大类"></div>
+                <div class="inventory-toolbar">
+                    <label class="search-field"><svg><use href="#search"/></svg><input id="itemSearch" type="search" aria-label="搜索道具" placeholder="搜索中文名、英文 ID 或字段名" autocomplete="off"></label>
+                    <select id="itemCategory" aria-label="道具分类"></select>
+                    <label id="seaScope"><input type="checkbox" id="seaOnly">仅看悲恸之海</label>
+                </div>
+                <div class="filters">
+                    <div id="itemScope" role="group" aria-label="显示范围">
+                        <button data-scope="all">全部</button>
+                        <button data-scope="missing">未获得</button>
+                        <button data-scope="owned">已获得</button>
+                        <button data-scope="empty">数量为零</button>
+                        <button data-scope="hidden">已隐藏</button>
+                        <button data-scope="changed">已修改</button>
+                    </div>
+                    <button class="plain" id="getSeaBtn" hidden></button>
+                </div>
+                <div class="inventory-nav">
+                    <span id="itemCount" aria-live="polite"></span>
+                    <span id="pageCount"></span>
+                    <button class="icon" id="itemPrev" aria-label="上一页"><svg><use href="#next"/></svg></button>
+                    <button class="icon" id="itemNext" aria-label="下一页"><svg><use href="#next"/></svg></button>
+                </div>
+                <p id="itemMessage" role="status"></p>
+                <div id="inventoryRows"></div>
+                <div id="bottomNav"></div>
+                <details id="quickEdit">
+                    <summary>快捷修改</summary>
+                    <div id="modifierList" class="modifier-grid"></div>
+                </details>
+                <details id="customItem">
+                    <summary>按内部 ID 添加未收录道具</summary>
+                    <form id="customItemForm">
+                        <select id="customGroup" aria-label="添加类型"><option value="Collectables">背包</option><option value="Tools">工具</option></select>
+                        <input id="customId" aria-label="内部 ID" required maxlength="128" placeholder="准确的 Name，如 Simple Key" autocomplete="off">
+                        <button type="submit">添加或定位</button>
+                    </form>
+                    <p>内部 ID 必须与游戏或模组定义一致。已有记录只定位，不重复添加。</p>
+                </details>
+            </section>
+            <section class="panel" id="progressPanel" hidden>
+                <div class="inventory-toolbar">
+                    <label class="search-field"><svg><use href="#search"/></svg><input id="progressSearch" type="search" aria-label="搜索完成度项目" placeholder="搜索道具、升级、区域或英文 ID" autocomplete="off"></label>
+                    <select id="progressCategory" aria-label="完成度分类"></select>
+                    <label id="progressSeaScope"><input type="checkbox" id="progressSea">仅看悲恸之海</label>
+                </div>
+                <div class="filters">
+                    <div id="progressScope" class="filter-buttons" role="group" aria-label="完成度筛选">
+                        <button data-scope="all" aria-pressed="true">全部项目</button>
+                        <button data-scope="missing" aria-pressed="false">计分缺失</button>
+                        <button data-scope="available" aria-pressed="false">可获取</button>
+                    </div>
+                    <span id="progressCount" role="status"></span>
+                </div>
+                <div id="result"></div>
+            </section>
+            <section class="panel" id="fishingPanel" hidden>
+                <div class="fishing-gear">
+                    <div class="gear-card">
+                        <div class="gear-title"><img src="assets/icons/tools/linecaster.webp" alt=""><h2>投线器</h2><button id="getRod" class="grant">获取</button></div>
+                        <div id="lureUnlocks"></div>
+                        <label>当前鱼饵<select id="activeLure" aria-label="当前鱼饵"></select></label>
+                    </div>
+                    <div class="gear-card">
+                        <div class="gear-title"><img src="assets/icons/bag/fishing-hook.webp" alt=""><h2>斯奎布拟饵</h2><button id="getHooks" class="grant">补至 4 个</button></div>
+                        <div>取回拟饵<span id="hookProgress"></span></div>
+                        <div>捕捞者仪式<span id="ritualProgress"></span></div>
+                    </div>
+                    <div class="gear-card">
+                        <div class="gear-title"><img src="assets/icons/bag/reelbug-memento.webp" alt=""><h2>捕捞者忆痕</h2><button id="getMemento" class="grant">获取</button></div>
+                        <label>书桌水生虫清单<input type="checkbox" id="fishList"></label>
+                        <div>宅邸展板<span id="boardStatus"></span></div>
+                    </div>
+                </div>
+                <div class="fishing-totals" role="status">
+                    <div><h2>水生虫图鉴</h2><strong id="fishCollected"></strong></div>
+                    <div>已陈列 <strong id="fishDisplayed"></strong></div>
+                    <div>背包 <strong id="fishCapacity"></strong></div>
+                    <span id="fishSpace"></span>
+                </div>
+                <div class="inventory-toolbar">
+                    <label class="search-field"><svg><use href="#search"/></svg><input id="fishSearch" type="search" aria-label="搜索水生虫" placeholder="搜索名称、区域、鱼饵或英文 ID" autocomplete="off"></label>
+                    <select id="fishRegion" aria-label="水生虫区域"></select>
+                    <select id="fishTier" aria-label="奖励等级"><option value="">全部奖励等级</option><option value="0">普通</option><option value="1">少见</option><option value="2">稀有</option></select>
+                </div>
+                <div class="filters">
+                    <div id="fishScope" class="filter-buttons" role="group" aria-label="鱼获筛选">
+                        <button data-scope="all">全部</button><button data-scope="missing">缺少</button><button data-scope="bag">背包中</button><button data-scope="pending">未陈列</button><button data-scope="displayed">已陈列</button><button data-scope="changed">已修改</button>
+                    </div>
+                    <div class="fish-actions"><button id="fillFish"></button><button id="displayFish"></button></div>
+                </div>
+                <div class="fish-caption"><span id="fishCount" role="status"></span><span>批量操作仅作用于筛选结果。标记陈列会保留背包数量。</span></div>
+                <div id="fishCards"></div>
+            </section>
+            <section class="panel" id="journalPanel" hidden><div id="journalContent"></div></section>
+            <section class="panel" id="rescuePanel" hidden><div id="rescueContent"></div></section>
+            <section class="panel" id="memoryLocketPanel" hidden><div id="memoryLocketContent"></div></section>
+        </section>
+    </main>
+    <footer class="wrap"><span>本地解析 · 不上传存档</span><a href="https://github.com/nov1ce-lee/hollowKnightSaveParser" target="_blank" rel="noreferrer">原项目 ↗</a></footer>
+    <dialog id="saveDialog" aria-labelledby="saveTitle">
+        <h2 id="saveTitle">保存到原目录</h2>
+        <p id="saveTarget"></p>
+        <code id="saveLocation"></code>
+        <form id="saveForm">
+            <div id="newOption" class="save-option">
+                <label><input type="radio" name="action" value="new" checked><span><strong>另存为新游戏槽位</strong><small>下次进游戏时选择新槽位。保留原档和编辑副本。</small></span></label>
+                <select id="newSlot" aria-label="选择空槽位"></select>
+            </div>
+            <p id="slotsFull" hidden>此目录的 4 个槽位已满，不能新建槽位。</p>
+            <label id="replaceOption" class="save-option"><input type="radio" name="action" value="replace"><span><strong>备份并替换原档</strong><small>原档备份到同目录的 SaveWorkshop-Backups 文件夹。下次进入游戏时生效。</small></span></label>
+            <label id="copyOption" class="save-option"><input type="radio" name="action" value="copy"><span><strong>同目录另存副本</strong><small>新增带时间的 .dat 文件，不占用槽位，游戏不会自动加载。</small></span></label>
+            <label id="exitCheck"><input type="checkbox" id="gameClosed">我已退出游戏并确认槽位，云同步已结束</label>
+            <p id="saveError" role="alert" class="warning"></p>
+            <div class="dialog-actions"><button id="cancelSave" type="button">取消</button><button id="confirmSave" class="primary" type="submit" disabled>备份并替换</button></div>
+        </form>
+        <div id="saveReceipt" hidden>
+            <p id="saveOutcome"></p>
+            <code id="savedPath"></code>
+            <div class="dialog-actions"><button id="copySavedPath">复制路径</button><button id="closeReceipt" class="primary">完成</button></div>
+        </div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+    <script src="js/vendor/crypto-js/crypto-js.js"></script>
+    <script src="js/core/parser.js"></script>
+    <script src="js/core/utils.js"></script>
+    <script src="js/core/calculator.js"></script>
+    <script src="js/core/renderer.js"></script>
+    <script src="js/games/hollow.js"></script>
+    <script src="js/games/silksong.js"></script>
+    <script src="js/games/silksongItems.js"></script>
+    <script src="js/games/seaOfSorrow.js"></script>
+    <script src="js/core/inventory.js"></script>
+    <script src="js/core/inventoryEditor.js"></script>
+    <script src="js/core/fishing.js"></script>
+    <script src="js/journal/hollowJournalMap.js"></script>
+    <script src="js/journal/silksongJournalMap.js"></script>
+    <script src="js/rescue/hollowRescueMap.js"></script>
+    <script src="js/rescue/silksongRescueMap.js"></script>
+    <script src="js/rescue/memoryLocketMap.js"></script>
+    <script src="js/core/saveBrowser.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

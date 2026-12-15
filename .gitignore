@@ -1,0 +1,9 @@
+/save/
+SaveWorkshop-Backups/
+*.dat
+*.bak
+*.log
+*.tmp
+*.zip
+__pycache__/
+*.pyc

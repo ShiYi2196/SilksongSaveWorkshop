@@ -1,0 +1,179 @@
+.inventory-toolbar, .filters, #itemScope, #seaScope, .inventory-nav, .card-head, .item-meta, .item-fields, .inventory-row label, #bottomNav, #customItemForm {
+    display: flex;
+    align-items: center;
+}
+.inventory-toolbar { gap: 12px; }
+.search-field { position: relative; flex: 1; min-width: 0; }
+.search-field svg { position: absolute; left: 15px; top: calc(50% - 9px); color: var(--quiet); }
+.search-field #itemSearch { width: 100%; padding-left: 43px; }
+#itemSearch, #itemCategory, #progressSearch, #progressCategory { height: 43px; }
+.search-field #progressSearch, .search-field #fishSearch { width: 100%; padding-left: 43px; }
+#itemCategory, #progressCategory { width: 211px; }
+#seaScope, #progressSeaScope { display: flex; align-items: center; gap: 8px; padding-inline: 7px; color: #c2d6df; font-size: 13px; }
+.filters { margin: 15px 0 10px; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+#itemScope, .filter-buttons { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
+#itemScope button, .filter-buttons button { background: transparent; color: #a3b9cb; padding: 5px 14px; font-size: 13px; border-color: transparent; }
+#itemScope button:hover, .filter-buttons button:hover { background: var(--surface); }
+#itemScope button[aria-pressed=true], .filter-buttons button[aria-pressed=true] { background: var(--soft); color: var(--mint); border-color: #305653; }
+#inventoryFamilies { margin-bottom: 15px; gap: 7px; }
+#inventoryFamilies button { padding: 6px 11px; border-color: var(--line); }
+#inventoryFamilies button[aria-pressed=true] { border-color: #45817b; }
+#inventoryFamilies small { opacity: .75; font-size: 11px; }
+.item-meta[data-category$="色工具"]::before { content: ''; border-radius: 50%; width: 6px; height: 6px; background: var(--gold); }
+.item-meta[data-category="红色工具"]::before { background: #fa9288; }
+.item-meta[data-category="蓝色工具"]::before { background: #8bc4ff; }
+#getSeaBtn { color: var(--gold); font-size: 13px; }
+#getSeaBtn::before { content: '✦'; }
+.inventory-nav { gap: 7px; font-size: 12px; color: var(--quiet); margin: 2px 0 10px; }
+#itemCount { margin-right: auto; }
+#pageCount { padding-right: 4px; }
+.inventory-nav .icon { padding: 4px; border-color: var(--line); border-radius: 6px; }
+#itemPrev svg { transform: rotate(180deg); }
+#itemMessage:not(:empty) { color: var(--gold); margin-bottom: 12px; }
+#inventoryRows, .modifier-grid, #fishCards, .fishing-gear { display: grid; gap: 13px; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+.inventory-row {
+    background: linear-gradient(125deg, #172837, #111e2b 85%);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    min-width: 0;
+    position: relative;
+    transition: border-color .16s;
+    padding: 0 16px;
+}
+.inventory-row:hover { border-color: #465f71; }
+.inventory-row.changed { border-color: #ab9465; }
+.inventory-row.changed::before { content: ''; width: 7px; height: 7px; background: var(--gold); position: absolute; top: 12px; right: 12px; transform: rotate(45deg); }
+.card-head { height: 104px; gap: 15px; }
+.portrait {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 74px;
+    aspect-ratio: 1;
+    background: radial-gradient(ellipse, #3852649e, #1d334194 60%, transparent 72%);
+    border-radius: 50%;
+    border: 1px solid #8fbacc24;
+    position: relative;
+}
+.portrait::before { content: ''; position: absolute; inset: 5px; border-radius: 50%; border: 1px dashed #bfdde11c; }
+.portrait:empty::after { content: '✧'; font-size: 38px; color: #93aebe; }
+.portrait img { width: 57px; height: 57px; filter: drop-shadow(0 4px 4px #020b13a6); object-fit: contain; }
+[data-status=missing] .portrait { border-color: #b497694f; background: radial-gradient(ellipse, #56554e91, #38363863 65%, transparent 72%); }
+.item-title { flex: 1; min-width: 0; }
+.item-title h3, .item-title code { display: block; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
+.item-title h3 { font-size: 17px; color: #f0f4f8; font-weight: 600; letter-spacing: .04em; margin: 3px 0 1px; }
+.item-title code { color: #93abbd; }
+.item-meta { gap: 7px; color: #a3bac8; font-size: 11px; }
+.sea-badge { font-size: 10px; font-weight: 650; line-height: 15px; letter-spacing: .06em; color: #92d8f3; border: 1px solid #356277; background: #1a384b; border-radius: 4px; padding: 0 5px; }
+.item-fields { height: 53px; gap: 10px; border-top: 1px solid #304354ac; font-size: 12px; color: #adc0cd; }
+.inventory-row:has(.item-detail) .item-fields { padding-right: 45px; }
+.item-fields label { gap: 8px; }
+.inventory-row input[type=number] { padding: 3px 6px; width: 81px; font-size: 13px; background: #0c1924; color: var(--text); }
+.item-fields label:first-child input[type=number] { width: 120px; }
+.state { margin-right: auto; white-space: nowrap; color: var(--gold); display: inline-flex; gap: 6px; align-items: center; }
+.state::before { content: ''; width: 6px; height: 6px; border: 1px solid currentColor; border-radius: 50%; }
+[data-status=owned] .state { color: var(--mint); }
+[data-status=owned] .state::before { background: var(--mint); width: 5px; height: 5px; }
+[data-status=hidden] .state, [data-status=empty] .state, [data-status=stored] .state { color: #acb6cb; }
+button.grant { font-size: 13px; padding: 4px 14px; line-height: 20px; gap: 4px; color: var(--mint); border-color: #39685f; border-radius: 7px; background: #1a393e; }
+button.grant::before { content: '+'; font-size: 16px; }
+button.grant:hover:not(:disabled) { color: #092728; background: var(--mint); border-color: var(--mint); }
+.item-detail { border: 0; }
+.item-detail summary { list-style: none; position: absolute; top: 115px; right: 13px; padding: 6px 3px; font-size: 12px; color: #a7bacc; }
+.item-detail summary::after { content: '⌄'; margin-left: 3px; }
+.item-detail[open] summary::after { content: '⌃'; }
+.advanced { padding-block: 12px; border-top: 1px solid var(--line); font-size: 13px; display: grid; gap: 9px; overflow-wrap: anywhere; }
+.advanced label { justify-content: space-between; }
+.advanced p { font-size: 12px; color: var(--gold); }
+.advanced p.original-value { max-height: 90px; overflow-y: auto; color: var(--quiet); }
+.inventory-empty { grid-column: 1/-1; padding: 40px 18px; text-align: center; color: var(--quiet); background: var(--surface); border-radius: 12px; }
+.inventory-empty button { margin-left: 8px; }
+#bottomNav { justify-content: center; gap: 10px; margin: 20px 0; }
+#bottomNav button { font-size: 13px; }
+.modifier-grid { padding-bottom: 20px; }
+.modifier-item { flex-direction: column; }
+.modifier-item input, .modifier-item select { width: 85%; }
+#customItemForm { gap: 8px; flex-wrap: wrap; }
+#customId { flex: 1; }
+#customItem p { margin: 12px 0; font-size: 13px; }
+#fishingBtn img { width: 20px; height: 20px; object-fit: contain; }
+.fishing-gear { align-items: stretch; }
+.gear-card { display: grid; grid-template-rows: auto 1fr 1fr; padding: 0 15px 8px; border: 1px solid #345364; background: linear-gradient(130deg, #1a3542, #111f2e); border-radius: 12px; }
+.gear-card > *, .gear-card label, .fish-caption, .fish-actions, .fishing-totals, .fishing-totals div { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.gear-card > * { font-size: 13px; min-height: 36px; color: #bcd1dc; }
+.gear-card .gear-title { min-height: 64px; border-bottom: 1px solid #345364; margin-bottom: 6px; }
+.gear-title img { width: 37px; height: 37px; object-fit: contain; }
+.gear-title h2, .fishing-totals h2 { margin: 0; color: var(--text); font-size: 16px; }
+.gear-title h2 { margin-right: auto; }
+.gear-title .grant { padding-inline: 8px; font-size: 12px; }
+.gear-title .grant:disabled { color: var(--mint); opacity: 1; border: none; background: transparent; padding: 0; }
+.gear-title .grant:disabled::before { content: '✓'; font-size: 12px; }
+.gear-card span { color: var(--mint); }
+#activeLure { padding: 3px 8px; max-width: 68%; }
+.fishing-totals { flex-wrap: wrap; justify-content: flex-start; gap: 10px 24px; margin: 22px 0 13px; color: #acc7d1; font-size: 13px; }
+.fishing-totals strong { color: var(--mint); font-size: 15px; }
+#fishSpace { margin-left: auto; color: var(--gold); }
+#fishScope button, .fish-actions button { padding: 5px 9px; font-size: 13px; gap: 5px; }
+#fishScope small { opacity: .8; }
+.fish-actions button { color: var(--mint); border-color: #39685f; }
+.fish-caption { margin-bottom: 12px; color: var(--quiet); font-size: 12px; flex-wrap: wrap; }
+.fish-card .card-head { min-height: 100px; height: auto; padding-block: 10px; }
+.fish-card h3 { white-space: normal; font-size: 15px; }
+.fish-card .state { font-size: 12px; }
+.fish-card .state span { color: #98c7fa; }
+.fish-card .item-meta small { font-size: 11px; }
+.fish-card [data-tier="1"] { color: #9bcdfa; }
+.fish-card [data-tier="2"] { color: var(--gold); }
+.fish-card .item-fields { justify-content: space-between; }
+.fish-card .item-fields label:first-child input[type=number] { width: 54px; }
+.fish-card .item-fields button.grant { padding: 3px 8px; }
+@media (max-width: 1280px) {
+    .inventory-row { padding-inline: 12px; }
+    .card-head { gap: 10px; }
+    .portrait { width: 61px; }
+    .portrait img { width: 49px; height: 49px; }
+    .item-title h3 { font-size: 16px; }
+    .item-fields { gap: 4px; }
+    .item-fields label { gap: 4px; }
+    .inventory-row input[type=number] { width: 66px; }
+    .item-fields .grant { padding-inline: 8px; }
+}
+@media (max-width: 1170px) {
+    #inventoryRows, .modifier-grid, #fishCards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .gear-card { padding-inline: 9px; }
+    .gear-title img { width: 27px; height: 27px; }
+    .gear-title h2 { font-size: 14px; }
+    .gear-card .gear-title { gap: 4px; }
+    #itemCategory, #progressCategory { width: 173px; }
+    #itemScope button { padding-inline: 9px; }
+}
+@media (max-width: 720px) {
+    .fishing-gear { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .gear-card:first-child { grid-column: 1/-1; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; column-gap: 20px; }
+    .gear-card:first-child .gear-title { grid-column: 1/-1; }
+    #fishRegion, #fishTier { flex: 1; }
+    .inventory-toolbar { flex-wrap: wrap; gap: 9px; }
+    .search-field { flex-basis: 100%; }
+    #itemCategory, #progressCategory { flex: 1; }
+    #inventoryFamilies { gap: 4px; }
+    #inventoryFamilies button, #progressScope button { padding: 5px 8px; font-size: 12px; gap: 5px; }
+    #itemScope { gap: 3px; }
+    #itemScope button { font-size: 12px; padding: 5px 8px; }
+    .filters { margin: 10px 0 5px; }
+}
+@media (max-width: 605px) {
+    #inventoryRows, .modifier-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    #fishCards, .fishing-gear, .gear-card:first-child { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .gear-card { padding-inline: 13px; }
+    .gear-card .gear-title { min-height: 46px; margin-bottom: 0; }
+    .gear-card > * { min-height: 30px; }
+    .fishing-totals { gap: 4px 13px; }
+    .fishing-totals div:first-child { width: 100%; }
+    .fishing-totals strong { font-size: 13px; }
+    .fish-card .card-head { min-height: 82px; }
+    .inventory-row { padding-inline: 15px; }
+    .card-head { height: 90px; gap: 15px; }
+    .item-detail summary { top: 100px; }
+    .item-fields .grant { padding-inline: 16px; }
+    #customId { flex-basis: 60%; }
+}
